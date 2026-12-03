@@ -1,0 +1,76 @@
+classDiagram
+    class Posicao {
+        <<enumeration>>
+        LEVANTADOR
+        OPOSTO
+        PONTEIRO
+        CENTRAL
+        LIBERO
+        +fromTexto(texto: String) Posicao
+    }
+
+    class Membro {
+        <<abstract>>
+        -id: Integer
+        -nome: String
+        -idade: Integer
+        -salario: Double
+        +buscar(query: String)* Boolean
+        +calcularBonus()* Double
+        +exibirDetalhes()* String
+        +getTipo()* String
+    }
+
+    class Jogador {
+        -numeroCamisa: Integer
+        -alturaCm: Double
+        -posicao: Posicao
+        -pontosCarreira: Integer
+        -equipeId: Integer
+        +registrarPontos(pontos: Integer) void
+        +buscar(query: String) Boolean
+        +calcularBonus() Double
+        +exibirDetalhes() String
+    }
+
+    class Tecnico {
+        -licencaCBV: String
+        -anosExperiencia: Integer
+        -titulosConquistados: Integer
+        +registrarTitulo() void
+        +buscar(query: String) Boolean
+        +calcularBonus() Double
+        +exibirDetalhes() String
+    }
+
+    class Equipe {
+        -id: Integer
+        -nome: String
+        -categoria: String
+        -tecnico: Tecnico
+        -jogadores: List~Jogador~
+        +adicionarJogador(jogador: Jogador) void
+        +definirTecnico(tecnico: Tecnico) void
+        +calcularMediaAltura() Double
+        +calcularFolhaSalarial() Double
+    }
+
+    class ClubeVolei {
+        -nome: String
+        +adicionarMembro(membro: Membro) void
+        +buscarMembro(query: String) List~Membro~
+        +buscarJogadorPorPosicao(posicao: Posicao) List~Jogador~
+        +getQuantidadeTecnicos() Integer
+        +criarEquipe(nome: String, categoria: String) Equipe
+        +escalarJogadorNaEquipe(jogador: Jogador, nomeEquipe: String) void
+        +definirTecnicoDaEquipe(tecnico: Tecnico, nomeEquipe: String) void
+        +buscarEquipePorNome(nome: String) Equipe
+    }
+
+    Membro <|-- Jogador
+    Membro <|-- Tecnico
+    ClubeVolei "1" *-- "0..*" Equipe : composicao
+    ClubeVolei "0..*" o-- "0..*" Membro : agregacao
+    Equipe "0..1" o-- "0..*" Jogador : agregacao
+    Equipe "0..*" o-- "0..1" Tecnico : comanda
+    Jogador "0..*" o-- "1" Posicao : posicao
